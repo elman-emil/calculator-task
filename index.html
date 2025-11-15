@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Three Calculators Task</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f4f9;
+    }
+    .calculator {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      max-width: 500px;
+    }
+    h2 {
+      color: #333;
+      margin-top: 0;
+    }
+    input, select, button {
+      font-size: 16px;
+      padding: 8px;
+      margin: 5px;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #0066cc;
+    }
+    .inc-dec {
+      display: inline-block;
+      width: 30px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>Task 1: Calculator with Text Box and Dropdown List</h2>
+    <input type="number" id="num1-1" value="10" />
+    <select id="operator-1">
+      <option value="+">+</option>
+      <option value="-">−</option>
+      <option value="*">×</option>
+      <option value="/">÷</option>
+    </select>
+    <input type="number" id="num2-1" value="5" />
+    <button id="calc-btn-1">=</button>
+    <div id="result-1" class="result">Press = mark!</div>
+  </div>
+
+  <div class="calculator">
+    <h2>Task 2: Calculator with Text Box and Option Buttons</h2>
+    <input type="number" id="num1-2" value="10" />
+    <div style="display: inline-block; margin: 0 10px;">
+      <input type="radio" id="add-2" name="operator-2" value="+" checked />
+      <label for="add-2">Addition</label><br/>
+      <input type="radio" id="sub-2" name="operator-2" value="-" />
+      <label for="sub-2">Subtraction</label><br/>
+      <input type="radio" id="mul-2" name="operator-2" value="*" />
+      <label for="mul-2">Multiplication</label><br/>
+      <input type="radio" id="div-2" name="operator-2" value="/" />
+      <label for="div-2">Division</label>
+    </div>
+    <input type="number" id="num2-2" value="10" />
+    <button id="calc-btn-2">=</button>
+    <div id="result-2" class="result">Press = mark!</div>
+  </div>
+
+  <div class="calculator">
+    <h2>Task 3: Calculator with Text Box and Increment/Decrement Buttons</h2>
+    <span class="inc-dec" id="dec1-3">▼</span>
+    <input type="number" id="num1-3" value="10" style="width:60px;" />
+    <span class="inc-dec" id="inc1-3">▲</span>
+
+    <select id="operator-3" style="margin: 0 10px;">
+      <option value="+">+</option>
+      <option value="-">−</option>
+      <option value="*">×</option>
+      <option value="/">÷</option>
+    </select>
+
+    <span class="inc-dec" id="dec2-3">▼</span>
+    <input type="number" id="num2-3" value="10" style="width:60px;" />
+    <span class="inc-dec" id="inc2-3">▲</span>
+
+    <button id="calc-btn-3">=</button>
+    <div id="result-3" class="result">Press = mark!</div>
+  </div>
+
+  <script>
+    
+    document.getElementById('calc-btn-1').addEventListener('click', () => {
+      const a = parseFloat(document.getElementById('num1-1').value);
+      const b = parseFloat(document.getElementById('num2-1').value);
+      const op = document.getElementById('operator-1').value;
+      let result;
+      if (op === '+') result = a + b;
+      else if (op === '-') result = a - b;
+      else if (op === '*') result = a * b;
+      else if (op === '/') result = b !== 0 ? a / b : 'Error';
+      else result = 'Invalid';
+      document.getElementById('result-1').textContent = result;
+    });
+
+    document.getElementById('calc-btn-2').addEventListener('click', () => {
+      const a = parseFloat(document.getElementById('num1-2').value);
+      const b = parseFloat(document.getElementById('num2-2').value);
+      const op = document.querySelector('input[name="operator-2"]:checked').value;
+      let result;
+      if (op === '+') result = a + b;
+      else if (op === '-') result = a - b;
+      else if (op === '*') result = a * b;
+      else if (op === '/') result = b !== 0 ? a / b : 'Error';
+      else result = 'Invalid';
+      document.getElementById('result-2').textContent = result;
+    });
+
+    const inc1 = document.getElementById('inc1-3');
+    const dec1 = document.getElementById('dec1-3');
+    const inc2 = document.getElementById('inc2-3');
+    const dec2 = document.getElementById('dec2-3');
+    const num1Input = document.getElementById('num1-3');
+    const num2Input = document.getElementById('num2-3');
+
+    inc1.addEventListener('click', () => num1Input.value = parseFloat(num1Input.value) + 1);
+    dec1.addEventListener('click', () => num1Input.value = parseFloat(num1Input.value) - 1);
+    inc2.addEventListener('click', () => num2Input.value = parseFloat(num2Input.value) + 1);
+    dec2.addEventListener('click', () => num2Input.value = parseFloat(num2Input.value) - 1);
+
+    document.getElementById('calc-btn-3').addEventListener('click', () => {
+      const a = parseFloat(num1Input.value);
+      const b = parseFloat(num2Input.value);
+      const op = document.getElementById('operator-3').value;
+      let result;
+      if (op === '+') result = a + b;
+      else if (op === '-') result = a - b;
+      else if (op === '*') result = a * b;
+      else if (op === '/') result = b !== 0 ? a / b : 'Error';
+      else result = 'Invalid';
+      document.getElementById('result-3').textContent = result;
+    });
+  </script>
+
+</body>
+</html>
